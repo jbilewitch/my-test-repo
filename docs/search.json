@@ -1,0 +1,147 @@
+[
+  {
+    "objectID": "Code_in_quarto.html",
+    "href": "Code_in_quarto.html",
+    "title": "Code in Quarto",
+    "section": "",
+    "text": "# install.packages(\"palmerpenguins\") \nlibrary(palmerpenguins) \n\n\nAttaching package: 'palmerpenguins'\n\n\nThe following objects are masked from 'package:datasets':\n\n    penguins, penguins_raw\n\nhead(penguins)\n\n# A tibble: 6 × 8\n  species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n  &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n1 Adelie  Torgersen           39.1          18.7               181        3750\n2 Adelie  Torgersen           39.5          17.4               186        3800\n3 Adelie  Torgersen           40.3          18                 195        3250\n4 Adelie  Torgersen           NA            NA                  NA          NA\n5 Adelie  Torgersen           36.7          19.3               193        3450\n6 Adelie  Torgersen           39.3          20.6               190        3650\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;\n\n\n\nthis function loads the library\n\n\nthis shows first 6 lines of the penguin dataframe\n\n\n# A tibble: 6 × 8\n  species   island bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n  &lt;fct&gt;     &lt;fct&gt;           &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n1 Chinstrap Dream            45.7          17                 195        3650\n2 Chinstrap Dream            55.8          19.8               207        4000\n3 Chinstrap Dream            43.5          18.1               202        3400\n4 Chinstrap Dream            49.6          18.2               193        3775\n5 Chinstrap Dream            50.8          19                 210        4100\n6 Chinstrap Dream            50.2          18.7               198        3775\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;\n\n\n\n\ntail: false means code not displayed in rendered doc\n\ntail(penguins)\n\n\n\neval:false means code but not output displayed\n\n#| label: fig-penguinBills\n\n# install.packages(\"tidyverse\")\nlibrary(ggplot2)\nggplot(data = penguins,\n       mapping = aes(x = bill_depth_mm,\n                     y = bill_length_mm,\n                     colour = species,\n                     shape = species)) +\n         geom_point()\n\nWarning: Removed 2 rows containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\nFigure 1\n\n\n\n\n\nSee Figure 1 for a positive correlation between bill depth and bill length\n\n# message: false suppresses warnings/messages\n\nlibrary(dplyr)\n\nlibrary(gt)\n\npenguins |&gt; \n  group_by(island) |&gt;\n  summarise(mean_body_mass_g = mean(body_mass_g, na.rm = TRUE)) |&gt;\n  gt() |&gt;\n  fmt_number(mean_body_mass_g) |&gt;\n  cols_label(island =\"Island\", \n              mean_body_mass_g = \"Mean Body Mass (g)\") |&gt;\n  cols_align(columns = island, align = \"left\")\n\n\n\nTable 1: Penguin mean body weights\n\n\n\n\n\n\n\n\n\nIsland\nMean Body Mass (g)\n\n\n\n\nBiscoe\n4,716.02\n\n\nDream\n3,712.90\n\n\nTorgersen\n3,706.37\n\n\n\n\n\n\n\n\n\n\nHere is a link to Table 1\n\n\nInline code\nThe mean bill length of penguins in the dataset is “r round(mean(na.omit(penguins$bill_length_mm)),2)”mm.\nThe mean bill length of penguins in the dataset is43.92mm."
+  },
+  {
+    "objectID": "my_first_quarto.html#date-is-month-day-year-if-given-as----or",
+    "href": "my_first_quarto.html#date-is-month-day-year-if-given-as----or",
+    "title": "Basic About Page",
+    "section": "date is MONTH-DAY-YEAR if given as ##-##-## or ##/##/",
+    "text": "date is MONTH-DAY-YEAR if given as ##-##-## or ##/##/"
+  },
+  {
+    "objectID": "my_first_quarto.html#this-is-heading-level-2",
+    "href": "my_first_quarto.html#this-is-heading-level-2",
+    "title": "Basic About Page",
+    "section": "This is Heading Level 2",
+    "text": "This is Heading Level 2\nThis is bold\nTHis is italic\nThis is highlighted\n\nHere is a list\nagain\nthird\n\nhttps://github.com/GenomicsAotearoa/reproducibility_with_git_and_quarto\n\nHere’s a table\n\n\nCol1\nCol2\nCol3\n\n\n\n\n1\na\nyes\n\n\n2\nb\nno\n\n\n3\nc\nmaybe\n\n\n\nHere is a subscript and superscript and a strikeout"
+  },
+  {
+    "objectID": "my_first_quarto.html#this-is-heading-level-2-again",
+    "href": "my_first_quarto.html#this-is-heading-level-2-again",
+    "title": "Basic About Page",
+    "section": "This is Heading Level 2 again",
+    "text": "This is Heading Level 2 again"
+  },
+  {
+    "objectID": "my_first_quarto.html#code-chunks---gives-code-and-result",
+    "href": "my_first_quarto.html#code-chunks---gives-code-and-result",
+    "title": "Basic About Page",
+    "section": "Code chunks - gives code and result:",
+    "text": "Code chunks - gives code and result:\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Barbara McClintock",
+    "section": "",
+    "text": "Welcome to My Research Portfolio\n\n\n\nBarbara McClintock (1902-1992), Department of Genetics, Carnegie Institution at Cold Spring Harbor, New York, shown in her laboratory. Photo: From the Smithsonian Institution Archives, Accession 90-105, Science Service Records, Image No. SIA2008-5609\n\n\nHello, I’m Barbara McClintock, an American cytogeneticist fascinated by the dynamic nature of the genome.\nMy work with maize chromosomes led to the discovery of genetic recombination, chromosome breakage, and eventually, transposable elements — genes that can move within the genome.\nI completed my PhD in Botany at Cornell University in 1927, and spent much of my career exploring how chromosomes behave and control genetic expression in maize.\nIn 1983, I was awarded the Nobel Prize in Physiology or Medicine for the discovery of genetic transposition.\nThis site serves as a portfolio of my research, publications, and ongoing scientific interests.\n\n\n“If you know you are on the right track, if you have this inner knowledge, then nobody can turn you off.”",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "research-focus.html",
+    "href": "research-focus.html",
+    "title": "Research Focus",
+    "section": "",
+    "text": "My lifelong scientific interest lies in understanding how chromosomes behave and change — and how such behavior influences genetic expression and heredity.",
+    "crumbs": [
+      "Research Focus"
+    ]
+  },
+  {
+    "objectID": "research-focus.html#cytogenetics-of-maize",
+    "href": "research-focus.html#cytogenetics-of-maize",
+    "title": "Research Focus",
+    "section": "Cytogenetics of Maize",
+    "text": "Cytogenetics of Maize\nWorking with Zea mays, I developed techniques to visualize chromosomes under the microscope.\nThese methods enabled me to:\n- Demonstrate crossing-over during meiosis.\n- Identify the roles of telomeres and centromeres in maintaining chromosome stability.\n- Track structural rearrangements in chromosomes across generations.",
+    "crumbs": [
+      "Research Focus"
+    ]
+  },
+  {
+    "objectID": "research-focus.html#discovery-of-transposable-elements",
+    "href": "research-focus.html#discovery-of-transposable-elements",
+    "title": "Research Focus",
+    "section": "Discovery of Transposable Elements",
+    "text": "Discovery of Transposable Elements\nIn the 1940s and 1950s, I discovered “jumping genes”, or transposons — mobile genetic elements that can change their position within the genome.\nThis finding revealed that the genome is not static, but instead dynamic and responsive to its environment.",
+    "crumbs": [
+      "Research Focus"
+    ]
+  },
+  {
+    "objectID": "research-focus.html#later-research-and-broader-impact",
+    "href": "research-focus.html#later-research-and-broader-impact",
+    "title": "Research Focus",
+    "section": "Later Research and Broader Impact",
+    "text": "Later Research and Broader Impact\nMy later work extended into the cytogenetics and ethnobotany of South American maize races, integrating field studies with laboratory cytology.\nThese findings helped connect genetic variability with the evolutionary adaptation of maize to local environments.\n\n\n“A feeling for the organism” — understanding life by working with it patiently, respectfully, and without preconception — remains the heart of my approach to science.",
+    "crumbs": [
+      "Research Focus"
+    ]
+  },
+  {
+    "objectID": "portfolio.html",
+    "href": "portfolio.html",
+    "title": "Research Portfolio",
+    "section": "",
+    "text": "Below is a curated selection of my key scientific works and contributions to genetics.",
+    "crumbs": [
+      "Portfolio"
+    ]
+  },
+  {
+    "objectID": "portfolio.html#selected-publications",
+    "href": "portfolio.html#selected-publications",
+    "title": "Research Portfolio",
+    "section": "📚 Selected Publications",
+    "text": "📚 Selected Publications\n\nMcClintock, B. (1939). The Behavior in Successive Nuclear Divisions of a Chromosome Broken at Meiosis. PNAS, 25 (8) 405-416. doi.org/10.1073/pnas.25.8.40.\n\nMcClintock, B. (1941). The Stability of Broken Ends of Chromosomes in Zea Mays. Genetics, 26 (2) 234-282. doi.org/10.1093/genetics/26.2.234.\n\nMcClintock, B. (1950). The origin and behavior of mutable loci in maize. PNAS, 36 (6) 344-355. doi.org/10.1073/pnas.36.6.344.",
+    "crumbs": [
+      "Portfolio"
+    ]
+  },
+  {
+    "objectID": "portfolio.html#nobel-lecture",
+    "href": "portfolio.html#nobel-lecture",
+    "title": "Research Portfolio",
+    "section": "🏆 Nobel Lecture",
+    "text": "🏆 Nobel Lecture\n\nNobel Lecture (1983): The Significance of Responses of the Genome to Challenge",
+    "crumbs": [
+      "Portfolio"
+    ]
+  },
+  {
+    "objectID": "portfolio.html#data-and-resources",
+    "href": "portfolio.html#data-and-resources",
+    "title": "Research Portfolio",
+    "section": "🔬 Data and Resources",
+    "text": "🔬 Data and Resources\n\nCold Spring Harbor Laboratory — Barbara McClintock Collection",
+    "crumbs": [
+      "Portfolio"
+    ]
+  },
+  {
+    "objectID": "portfolio.html#media",
+    "href": "portfolio.html#media",
+    "title": "Research Portfolio",
+    "section": "🗞️ Media",
+    "text": "🗞️ Media\n\nNobel Prize Stories: Women who changed science",
+    "crumbs": [
+      "Portfolio"
+    ]
+  },
+  {
+    "objectID": "portfolio.html#professional-links",
+    "href": "portfolio.html#professional-links",
+    "title": "Research Portfolio",
+    "section": "🌐 Professional Links",
+    "text": "🌐 Professional Links\n\nNational Academy of Sciences Biography\nGitHub",
+    "crumbs": [
+      "Portfolio"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Barbara McClintock"
+  sidebar:
+    style: "docked"
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - text: "Research Focus"
+        href: research-focus.qmd
+      - text: "Portfolio"
+        href: portfolio.qmd
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/jbilewitch
+        aria-label: GitHub
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    format:
+      html:
+       css: styles.css

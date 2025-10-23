@@ -1,0 +1,80 @@
+---
+title: "Code in Quarto"
+format: html
+editor: visual
+---
+
+```{r}
+# install.packages("palmerpenguins") 
+library(palmerpenguins) 
+head(penguins)
+```
+
+### this function loads the library
+
+### this shows first 6 lines of the penguin dataframe
+
+```{r}
+#| echo: false
+
+tail(penguins)
+```
+
+### tail: false means code not displayed in rendered doc
+
+```{r}
+#| eval: false
+
+tail(penguins)
+```
+
+### eval:false means code but not output displayed
+
+```{r}
+#| label: fig-penguinBills
+#| fig-width: 6
+#| fig-length: 12
+
+#| label: fig-penguinBills
+
+# install.packages("tidyverse")
+library(ggplot2)
+ggplot(data = penguins,
+       mapping = aes(x = bill_depth_mm,
+                     y = bill_length_mm,
+                     colour = species,
+                     shape = species)) +
+         geom_point()
+```
+
+See @fig-penguinBills for a positive correlation between bill depth and bill length
+
+```{r}
+#| label: 'tbl-penguin-mass-summary'
+#| tbl-cap: 'Penguin mean body weights'
+#| message: false
+
+
+# message: false suppresses warnings/messages
+
+library(dplyr)
+
+library(gt)
+
+penguins |> 
+  group_by(island) |>
+  summarise(mean_body_mass_g = mean(body_mass_g, na.rm = TRUE)) |>
+  gt() |>
+  fmt_number(mean_body_mass_g) |>
+  cols_label(island ="Island", 
+              mean_body_mass_g = "Mean Body Mass (g)") |>
+  cols_align(columns = island, align = "left")
+```
+
+Here is a link to @tbl-penguin-mass-summary
+
+# Inline code
+
+The mean bill length of penguins in the dataset is "r round(mean(na.omit(penguins\$bill_length_mm)),2)"mm.
+
+The mean bill length of penguins in the dataset is`r round(mean(na.omit(penguins$bill_length_mm)),2)`mm.
